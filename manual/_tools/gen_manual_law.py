@@ -43,6 +43,8 @@ def F(sid, cap, legend=None, **kw):
         legend = [k['label'] for k in MARKS.get(sid, {}).get('marks', [])] or None
     return fig(sid, cap, legend, **kw)
 K = lambda t: '<div class="k1">' + t + '</div>'
+KM = lambda t: '<div class="k1m">' + t + '</div>'   # 첫 칸 한 줄(화면 768px 이상 · 인쇄)
+KW = lambda t: '<div class="k2">' + t + '</div>'   # 첫 칸 최소 170px(화면 768px 이상 · 인쇄)
 CC = {"시행법령": "#d4a843", "국회통과": "#e0645c", "훈령예규고시": "#b98ce0", "입법예고": "#4ea8de", "행정예고": "#6fc08a", "의원발의": "#f0a05a", "추가검토": "#8b98b3"}
 TAG = lambda c: f'<span class="ctag" style="--c:{CC[c]}">{c}</span>'
 EXTRA_CSS = """<style>
@@ -50,6 +52,7 @@ EXTRA_CSS = """<style>
 #fig-s02_chips{max-width:900px}#fig-s10_text{max-width:720px}#fig-s12_print{max-width:520px}
 #fig-s07_card,#fig-s08_notice,#fig-s03_watch,#fig-s04_archive{max-width:900px}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media print,screen and (min-width:768px){.k1m td:first-child,.k1m th:first-child{white-space:nowrap}.k2 td:first-child{min-width:170px}}
 .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}
 .flow div{border-radius:10px;padding:12px 10px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);font-size:14px;line-height:1.5}
 .flow b{display:block;color:var(--navy-d);font-size:15px;margin-bottom:2px}
@@ -115,12 +118,12 @@ S_.append(f"""<section class="ch" id="ch1"><h2><span class="n">01</span>월간 �
 <h3 id="s1-2">발간 일정</h3>
 <div class="cal">{cal}</div>
 <h3 id="s1-3">함께 보는 매체</h3>
-{T([
+{KM(T([
  ['웹 간행물', f'<a href="{SITE}" target="_blank" rel="noopener">manminkim-eng.github.io/manmin-law</a>', '원본 — 원문 연결 · D-day · 검색 · 인쇄'],
  ['네이버 블로그', '<a href="https://blog.naver.com/manmin72" target="_blank" rel="noopener">blog.naver.com/manmin72</a>', '월호 원고 (웹의 「블로그 원고」로 추출)'],
  ['유튜브', '<a href="https://www.youtube.com/@김만민-x8p" target="_blank" rel="noopener">@김만민-x8p</a>', '월호 해설 영상 · 쇼츠'],
  ['MANMIN 계산도구', '<a href="https://manminkim-eng.github.io/KIMMANMIN/" target="_blank" rel="noopener">manminkim-eng.github.io/KIMMANMIN</a>', '같은 분야의 엔지니어링 웹 계산도구 모음'],
-], ['매체', '주소', '역할'])}
+], ['매체', '주소', '역할']))}
 </section>""")
 
 flow = ''.join(f'<div style="--c:{CC[c]}"><b>{n}</b>{c}<br><i>{s}</i></div>' for n, c, s in [
@@ -142,12 +145,12 @@ S_.append(f"""<section class="ch" id="ch2"><h2><span class="n">02</span>수록 �
 <div class="tip"><b>읽는 순서</b>확정(시행법령 · 훈령예규고시) → 임박(국회통과 · 마감 전 예고) → 방향(의원발의) 순으로 보면 이번 달 업무에 바로 쓰이는 것부터 챙길 수 있습니다.</div>
 <h3 id="s2-2">분야 · 대상 법령</h3>
 <p>각 항목에는 분야 태그가 붙습니다 — 건축 · 구조 · 기계설비 · 소방 · 토목 · 전기 · 도시계획 · 안전진단 · 환경. 수집 대상은 실무 관련 <b>법령명 53개</b>를 명시한 목록(화이트리스트)으로 정하고, 이름이 비슷해 잘못 걸리는 법령 15개는 제외 목록으로 끊습니다(예: 「전기통신」 · 「기초연금」 · 「도로교통법」). 농지법은 설계 · 감리 실무 대상이 아니어서 의도적으로 수집하지 않습니다(2026-09-01 결정).</p>
-{T([
+{KM(T([
  ['시행법령 감시목록', '36건', '매월 공포 · 시행 여부를 법령명으로 개별 조회 · 부칙 대조 (전수 스캔 아님)'],
  ['훈령 · 예규 · 고시 감시목록', '14건', '매월 발령 여부를 명칭으로 개별 조회 (전수 스캔 아님)'],
  ['법령명 화이트리스트', '53개', '예고 · 발의 자동 수집 대상'],
  ['제외 목록', '15개 + 농지법', '오탐 차단 · 범위 밖'],
-], ['목록', '규모', '쓰임'], num_cols=(1,))}
+], ['목록', '규모', '쓰임'], num_cols=(1,)))}
 <h3 id="s2-3">확인 방법</h3>
 <ul>
 <li>공포 · 시행 확정분은 법령 번호와 공포일 · 시행일을 <b>국가법령정보센터 연혁 · 부칙</b>과 대조합니다. 같은 날 여러 개정이 겹치면 현행 화면에는 나중 시행분만 보이므로 연혁으로 확인합니다(예: 9월호 국토계획법 시행령 대통령령 제36656호 — 9.18. 시행 타법개정 제36587호가 현행 머리에 표시됨).</li>
@@ -204,7 +207,7 @@ S_.append(f"""<section class="ch" id="ch3"><h2><span class="n">03</span>화면 �
 ex = IT['i03']   # 4장 예시 카드 = 최신호 i03 (캡처 s07 과 같은 항목)
 S_.append(f"""<section class="ch" id="ch4"><h2><span class="n">04</span>항목 읽는 법</h2>
 <h3 id="s4-1">카드 구성</h3>
-{T([
+{KM(T([
  ['단계 · 분야 태그', '어느 단계의 무엇인가', f'{TAG(ex["cat"])} · {ex["field"] if isinstance(ex["field"], str) else " · ".join(ex["field"])}'],
  ['제목', '핵심 변경을 한 줄로', ex['title']],
  ['날짜 · 근거', '공포 / 시행 / 예고기간 · 근거 법령 · 원문', f'{ex["dateLabel"]} {ex["date"]} · {ex["law"]}'],
@@ -214,7 +217,7 @@ S_.append(f"""<section class="ch" id="ch4"><h2><span class="n">04</span>항목 �
  ['신 · 구조문 대비', '법제처 원문 · 법령 검색 연결', '—'],
  ['실무 영향', '설계 · 인허가 · 감리에서 달라지는 점 (편집자 의견)', ex['impact'][:60] + '…'],
  ['링크', '항목 주소 복사 — 동료에게 그 항목만 공유', '#i03'],
-], ['구성', '담는 내용', f'{LM}호 i03 예'])}
+], ['구성', '담는 내용', f'{LM}호 i03 예']))}
 <h3 id="s4-2">날짜 표기</h3>
 {T([
  ['시행', '그날부터 적용', '시행법령'],
@@ -260,28 +263,28 @@ S_.append(f"""<section class="ch" id="ch6"><h2><span class="n">06</span>실무 �
 <li><b class="t">공유 · 보관</b>항목 「링크」로 동료에게 해당 항목만 공유, 「인쇄 · PDF 저장」으로 현장 서류에 첨부.</li>
 </ol>
 <h3 id="s6-2">자주 묻는 질문</h3>
-{T([
+{KW(T([
  ['발간일에 열었는데 지난달 호가 최신호입니다', '발간은 첫째 화요일 중에 반영됩니다. 앱 화면이 예전 내용이면 새로 고침하거나 앱을 다시 엽니다(HTML은 네트워크 우선으로 받습니다).'],
  ['항목 날짜와 법제처 현행 화면의 번호가 다릅니다', '같은 날 · 같은 달에 개정이 겹치면 현행 화면 머리에는 나중 시행분이 보입니다. 국가법령정보센터 「연혁」에서 해당 번호를 찾습니다(2장 확인 방법).'],
  ['의원발의 항목도 지켜야 하나요', '아니요. 의원발의는 국회 심사 전 단계로 확정이 아닙니다. 방향 참고용이며, 통과되면 「국회통과」 → 「시행법령」으로 다시 실립니다.'],
  ['예고가 「종료」로 바뀌었습니다', '의견 제출 기간이 끝났다는 뜻입니다. 공포되면 이후 호 「시행법령」에 실립니다.'],
  ['지난 호를 보려면', '첫 화면 「월별 아카이브」 또는 머리 막대의 호 선택 목록.'],
  ['블로그 원고에 일부 항목만 넣고 싶습니다', '단계 · 분야 필터나 검색으로 원하는 항목만 남긴 뒤 원고를 엽니다.'],
-], ['질문', '답'])}
+], ['질문', '답']))}
 </section>""")
 
 hist = [[d['label'] + '호', d['published'], len(d['items']), ' · '.join(f'{c} {cnt(d)[c]}' for c in ORDER if c in cnt(d))] for d in ISSUES]
 S_.append(f"""<section class="ch" id="ch7"><h2><span class="n">부록</span>발간 이력 · 절차 · 용어</h2>
 <h3 id="a1">발간 이력</h3>
-{T(hist + [['<b>누적</b>', '', f'<b>{TOTAL}</b>', f'{len(ISSUES)}개호']], ['호', '발간일', '건수', '단계별'], num_cols=(2,))}
+{KM(T(hist + [['<b>누적</b>', '', f'<b>{TOTAL}</b>', f'{len(ISSUES)}개호']], ['호', '발간일', '건수', '단계별'], num_cols=(2,)))}
 <p>2025-09 · 2025-10 · 2025-12 · 2026-01 네 개 호(협회 법규교육 자료 기반)는 수집 기준이 달라 사이트에 싣지 않고 보관만 합니다.</p>
 <h3 id="a2">발간 절차 (편집)</h3>
-{T([
+{KM(T([
  ['① 수집', '<code>python publish.py collect</code>', '입법예고 · 행정예고 · 의원발의 · 국회통과 자동 수집 → 초안'],
  ['② 작성', '사람', '실을 항목 선택 · 요약 · 제안이유 · 실무 영향 작성 · 공포 · 시행 확정분은 법령정보로 대조해 추가'],
  ['③ 점검', '<code>python publish.py check</code>', '빈 제안이유 · 수집 실패 단계 · 발간일 규칙 위반이면 발간 차단'],
  ['④ 발간', '<code>python publish.py release --push</code>', '점검 → 빌드(첫 화면 · 월호 · 앱 바로가기 갱신) → 커밋 → 게시'],
-], ['단계', '명령', '내용'])}
+], ['단계', '명령', '내용']))}
 <h3 id="a3">용어</h3>
 {T([
  ['공포', '법령을 관보에 게재해 알리는 것 — 시행과 다를 수 있음'],
@@ -293,7 +296,7 @@ S_.append(f"""<section class="ch" id="ch7"><h2><span class="n">부록</span>발�
  ['PWA', '웹을 앱처럼 설치해 쓰는 방식 — 「웹에 추가」'],
 ], ['용어', '뜻'])}
 <h3 id="a4">매뉴얼 변경 내역</h3>
-{T([[VER, DATE, '초판 — 첫 화면 「📘 매뉴얼」 단추 신설과 함께 발행 (사이트 서비스워커 v1.2)'], [VER, CAP_DATE, f'최신호 반영 — {LATEST["label"]}호 기준 수치 · 발간 일정 · 「살펴보기」 장 · 화면 다시 캡처(기준일 {CAP_DATE}). 생성기가 최신호를 데이터에서 읽도록 바꿈']], ['판', '날짜', '내용'])}
+{KM(T([[VER, DATE, '초판 — 첫 화면 「📘 매뉴얼」 단추 신설과 함께 발행 (사이트 서비스워커 v1.2)'], [VER, CAP_DATE, f'최신호 반영 — {LATEST["label"]}호 기준 수치 · 발간 일정 · 「살펴보기」 장 · 화면 다시 캡처(기준일 {CAP_DATE}). 생성기가 최신호를 데이터에서 읽도록 바꿈']], ['판', '날짜', '내용']))}
 </section>""")
 
 html = render(title=f'{APP} 이용 매뉴얼 {VER}', desc='매월 첫째 화요일 발간하는 건축 · 구조 · 기계설비 · 소방 · 토목 법령 개정 요약 — 발간 체계 · 수록 기준 · 화면 사용법 · 실무 활용',
