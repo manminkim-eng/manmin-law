@@ -217,6 +217,19 @@ footer.foot{max-width:1240px;margin:0 auto;padding:0 24px 40px;color:var(--text2
 @media screen and (prefers-color-scheme:dark) and (max-width:640px){
   .tbl:not(.stack){background:linear-gradient(to right,var(--card) 30%,rgba(23,29,44,0)) left/40px 100% no-repeat local,linear-gradient(to left,var(--card) 30%,rgba(23,29,44,0)) right/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.5),transparent) right/12px 100% no-repeat scroll,var(--card)}
 }
+/* MM-MANUAL v1.0 BEGIN — PC 매뉴얼 글자 크기(화면 폭 1025px 이상만 · 휴대폰 · 태블릿 세로 · 인쇄 · PDF 불변). 직접 고치지 말고 공통 원본에서 넣을 것 */
+@media screen and (min-width:1025px){
+  body{font-size:14px;line-height:1.7}
+  .top h1{font-size:24px}.mh-btn{font-size:13px}.mh-meta{font-size:12px}
+  nav.toc{font-size:13px}nav.toc h2,nav.toc li.sub a{font-size:12px}
+  section.ch>h2{font-size:20px}section.ch>h2 .n{font-size:13px}
+  h3{font-size:16.5px}h4{font-size:14px}
+  .note,.tip,.warn{font-size:13.5px}
+  table,figcaption,ol.legend,.eq,.card p{font-size:13px}.card h5{font-size:14px}
+  .steps>li>b.t{font-size:15px}
+  footer.foot{font-size:12px}
+}
+/* MM-MANUAL END */
 """
 
 JS = r"""
