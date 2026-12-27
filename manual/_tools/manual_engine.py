@@ -217,7 +217,8 @@ footer.foot{max-width:1240px;margin:0 auto;padding:0 24px 40px;color:var(--text2
 @media screen and (prefers-color-scheme:dark) and (max-width:640px){
   .tbl:not(.stack){background:linear-gradient(to right,var(--card) 30%,rgba(23,29,44,0)) left/40px 100% no-repeat local,linear-gradient(to left,var(--card) 30%,rgba(23,29,44,0)) right/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.5),transparent) right/12px 100% no-repeat scroll,var(--card)}
 }
-/* MM-MANUAL v1.0 BEGIN — PC 매뉴얼 글자 크기(화면 폭 1025px 이상만 · 휴대폰 · 태블릿 세로 · 인쇄 · PDF 불변). 직접 고치지 말고 공통 원본에서 넣을 것 */
+/* MM-MANUAL v1.2 BEGIN — 글꼴 Pretendard(화면 · 인쇄 · PDF) + PC 글자 크기(폭 1025px 이상만). 직접 고치지 말고 공통 원본에서 넣을 것 */
+html:root{--font-sans:'Pretendard Variable',Pretendard,'Noto Sans KR','Noto Sans KR Local','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
 @media screen and (min-width:1025px){
   body{font-size:14px;line-height:1.7}
   .top h1{font-size:24px}.mh-btn{font-size:13px}.mh-meta{font-size:12px}
@@ -279,6 +280,7 @@ def render(*, title, desc, eyebrow, h1, sub, ver, date, app_name, pdf, toc, sect
 <meta name="author" content="김만민 건축사 · ㈜대성건축사사무소">
 <meta name="theme-color" content="__MHB__"><meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="./assets/fonts/manmin-fonts.css">
+<link rel="stylesheet" href="./assets/fonts/mm-font-print.css">
 <style>:root{--mh-a:__MHA__;--mh-b:__MHB__;--mh-c:__MHC__;--mh-accent:__MHACC__;--mh-shadow:__MHSH__;--mh-btn-ink:__MHINK__;--mh-veil:__MHVEIL__;--mh-bp:__MHBP__}
 __CSS__</style>
 </head><body>
